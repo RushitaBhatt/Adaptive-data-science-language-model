@@ -171,9 +171,18 @@ Adaptive-data-science-language-model/
 - Add more evaluation metrics and model comparison visualizations.
 - Improve interactive report exploration.
 
+## 🧪 Running Tests
+
+The suite covers each pipeline stage, an end-to-end run on the sample datasets, and the command-line interface:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
+
 ## 🤝 Contributing
 
-Contributions, bug reports and feature suggestions are welcome.
+Contributions, bug reports and feature suggestions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and guidelines.
 
 1. Fork the repository.
 2. Create a feature branch.
