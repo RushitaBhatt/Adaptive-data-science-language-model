@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+
+# Streamlit / environment
+.streamlit/secrets.toml
+.env
+
+# Generated output (sample_reports/ is kept on purpose)
+adslm_report.pdf
+processed.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
