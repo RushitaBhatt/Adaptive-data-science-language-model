@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pipeline:
+    name: Run pipeline on sample data
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Classification (iris)
+        run: python main.py --input sample_data/iris.csv --target target --output "$RUNNER_TEMP/iris.pdf"
+      - name: Regression (housing)
+        run: python main.py --input sample_data/housing_synth.csv --target price --output "$RUNNER_TEMP/housing.pdf"
+      - name: Clustering (no target)
+        run: python main.py --input sample_data/clusters.csv --output "$RUNNER_TEMP/clusters.pdf"
+      - name: Reports were generated
+        run: test -s "$RUNNER_TEMP/iris.pdf" && test -s "$RUNNER_TEMP/housing.pdf" && test -s "$RUNNER_TEMP/clusters.pdf"

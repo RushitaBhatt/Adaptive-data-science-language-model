@@ -1,5 +1,7 @@
 # 🧠 ADSLM — Adaptive Data Science Language Model
 
+[![CI](https://github.com/RushitaBhatt/Adaptive-data-science-language-model/actions/workflows/ci.yml/badge.svg)](https://github.com/RushitaBhatt/Adaptive-data-science-language-model/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 ADSLM (Adaptive Data Science Language Model) is an automated data science pipeline designed to simplify dataset analysis, preprocessing, machine learning model recommendation, model evaluation, and report generation.
 
 It helps users understand their datasets and identify suitable machine learning approaches without manually performing every step of the data science workflow.
@@ -178,6 +180,10 @@ Contributions, bug reports and feature suggestions are welcome.
 3. Make your changes.
 4. Submit a pull request.
 
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
