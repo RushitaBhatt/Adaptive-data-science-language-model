@@ -1,51 +1,142 @@
-# ADSLM — Adaptive Data Science Language Model
+# 🧠 ADSLM — Adaptive Data Science Language Model
 
-A working implementation of the system described in the ADSLM engineering report:
-automatic dataset characterization, model recommendation, adaptive preprocessing,
-model evaluation, and PDF report generation — end to end, from one command.
+ADSLM (Adaptive Data Science Language Model) is an automated data science pipeline designed to simplify dataset analysis, preprocessing, machine learning model recommendation, model evaluation, and report generation.
 
-## Install
+It helps users understand their datasets and identify suitable machine learning approaches without manually performing every step of the data science workflow.
+
+## ✨ Features
+
+- **Dataset Characterization:** Identifies numerical, categorical, ordinal and temporal features.
+- **Data Quality Analysis:** Examines missing values, statistical properties, correlations and data quality issues.
+- **Problem Type Detection:** Identifies regression, classification, clustering and time-series tasks.
+- **Model Recommendation:** Ranks suitable machine learning models and provides explanations for recommendations.
+- **Automated Preprocessing:** Handles missing values, categorical encoding and numerical scaling.
+- **Model Evaluation:** Evaluates recommended models using task-appropriate performance metrics.
+- **PDF Report Generation:** Generates reports containing analysis results, recommendations and evaluation summaries.
+- **Streamlit Interface:** Provides a browser-based interface for uploading datasets and running the pipeline.
+
+## 🛠️ Tech Stack
+
+- **Language:** Python
+- **Data Processing:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn
+- **Visualization:** Matplotlib, Seaborn
+- **Web Interface:** Streamlit
+- **Reports:** PDF generation
+
+Refer to `requirements.txt` for the exact package dependencies.
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+- Python 3.9 or a compatible version for the installed dependencies
+- pip
+- A CSV dataset
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/RushitaBhatt/Adaptive-data-science-language-model.git
+```
+
+### 2. Navigate into the project
+
+```bash
+cd Adaptive-data-science-language-model
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows:**
+
+```bash
+venv\Scripts\activate
+```
+
+**macOS/Linux:**
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run
+## 🚀 Usage
 
-**Classification / Regression (with a target column):**
+### Run the pipeline for classification or regression
+
+Provide the dataset and target column:
+
 ```bash
 python main.py --input your_data.csv --target your_target_column --output report.pdf
 ```
 
-**Unsupervised / Clustering (no target column):**
+### Run the pipeline for clustering
+
+For datasets without a target column:
+
 ```bash
 python main.py --input your_data.csv --output report.pdf
 ```
 
-**Options:**
-- `--no-eval` — skip model training/evaluation (analysis + recommendations only, faster)
-- `--processed-csv out.csv` — also save the cleaned/preprocessed dataset
+### Additional options
 
-## What it does
+Skip model training and evaluation:
 
-1. **DataAnalyzer** — detects feature types (numerical/categorical/ordinal/temporal),
-   computes statistics, missingness patterns, correlations, and data quality flags.
-2. **ModelRecommender** — detects the problem type (regression / classification /
-   clustering / time-series) and scores candidate models (0–100) with plain-English
-   justifications and a confidence label.
-3. **PreprocessingPipeline** — imputes missing values, drops high-missingness columns,
-   encodes categoricals, scales numerics (chosen based on the top-recommended model's
-   family), and adds a few correlated feature interactions.
-4. **ModelEvaluator** — trains the top-3 recommended models on an 80/20 split plus
-   cross-validation, reporting task-appropriate metrics (R²/RMSE for regression,
-   accuracy/F1 for classification, silhouette score for clustering).
-5. **ReportGenerator** — assembles everything into a PDF with summary tables, a
-   recommendation score chart, and a correlation heatmap.
-
-## Project layout
-
+```bash
+python main.py --input your_data.csv --no-eval
 ```
-adslm_project/
+
+Save the processed dataset:
+
+```bash
+python main.py --input your_data.csv --target target --processed-csv processed.csv
+```
+
+## 🌐 Streamlit Web Interface
+
+ADSLM also provides a Streamlit interface for users who prefer a graphical workflow.
+
+Run:
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+Upload a CSV dataset, select the target column when applicable, and run the analysis.
+
+## 📊 Evaluation Metrics
+
+Depending on the detected problem type, the pipeline uses metrics such as:
+
+| Problem Type | Evaluation Metrics |
+|---|---|
+| Regression | R², RMSE |
+| Classification | Accuracy, F1-score |
+| Clustering | Silhouette Score |
+
+## 📂 Project Structure
+
+```text
+Adaptive-data-science-language-model/
+│
 ├── adslm/
 │   ├── __init__.py
 │   ├── data_analyzer.py
@@ -54,74 +145,40 @@ adslm_project/
 │   ├── model_evaluator.py
 │   ├── report_generator.py
 │   └── pipeline_orchestrator.py
-├── main.py                # CLI entry point
+│
+├── sample_data/
+├── sample_reports/
+├── app.py
+├── main.py
 ├── requirements.txt
 └── README.md
 ```
 
-## Using it as a library
+## ⚠️ Current Limitations
 
-```python
-import pandas as pd
-from adslm import PipelineOrchestrator
+- Time-series problem detection is available, but dedicated model training for this task is not fully implemented.
+- Missingness pattern classification uses a lightweight heuristic rather than formal statistical tests.
+- Very large datasets may require additional memory optimization.
+- Model recommendations should be treated as guidance, not a guarantee of the best possible model.
 
-df = pd.read_csv("data.csv")
-orchestrator = PipelineOrchestrator(df, target_column="price", output_report_path="report.pdf")
-results = orchestrator.run()
+## 🔮 Future Improvements
 
-print(results["recommendations"])       # ranked model list with scores/reasoning
-print(results["evaluation_results"])    # trained-model metrics
-processed_df = results["processed_df"]  # cleaned/encoded/scaled dataframe
-```
+- Add dedicated time-series forecasting models.
+- Improve preprocessing strategies for complex datasets.
+- Introduce support for larger datasets.
+- Add more evaluation metrics and model comparison visualizations.
+- Improve interactive report exploration.
 
-## Web App
+## 🤝 Contributing
 
-A Streamlit web interface (`app.py`) is included — upload a CSV, pick a target column,
-click "Run," and download the PDF report and cleaned CSV from the browser.
+Contributions, bug reports and feature suggestions are welcome.
 
-**Run it locally first:**
-```bash
-streamlit run app.py
-```
-This opens at `http://localhost:8501`.
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes.
+4. Submit a pull request.
 
-## Deploying online (free, ~5 minutes) — Streamlit Community Cloud
 
-1. **Push this project to a GitHub repo** (public or private).
-   ```bash
-   cd adslm_project
-   git init
-   git add .
-   git commit -m "ADSLM project"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-2. Go to **https://share.streamlit.io** and sign in with GitHub.
-3. Click **"New app"**, select your repo/branch, and set the main file path to `app.py`.
-4. Click **Deploy**. Streamlit installs `requirements.txt` automatically and gives you a
-   public URL like `https://your-app-name.streamlit.app` within a couple of minutes.
-5. Share that link — anyone can upload their own CSV and use the tool without installing anything.
+---
 
-**Alternative free/low-cost hosts** if you want something other than Streamlit Community Cloud:
-- **Render** (render.com) — connect your GitHub repo, set the start command to
-  `streamlit run app.py --server.port $PORT --server.address 0.0.0.0`, choose the free web
-  service tier.
-- **Hugging Face Spaces** (huggingface.co/spaces) — create a new Space, choose the
-  "Streamlit" SDK, and push this code to the Space's git repo.
-- **Railway** (railway.app) — connect the repo, it auto-detects `requirements.txt`; set
-  the same start command as Render.
-
-All three are free-tier friendly and require no server management — you just push code
-and get a link back.
-
-## Notes / limitations
-
-- Time-series problem type is detected (temporal index/column), but ARIMA/Prophet/LSTM
-  training isn't wired into `ModelEvaluator` yet — recommendations still work, evaluation
-  for this path is a good next extension (matches the report's "Future Enhancements").
-- Missingness pattern classification (MCAR/MAR) is a lightweight correlation heuristic,
-  not a formal statistical test (e.g. Little's MCAR test) — good enough for guidance,
-  not for a rigorous missing-data analysis.
-- For very large datasets (>500K rows), consider adding the sampling/Dask hooks described
-  in the report's Scalability section — the current pipeline runs fully in-memory.
+**Developed by [Rushita Bhatt](https://github.com/RushitaBhatt)**
